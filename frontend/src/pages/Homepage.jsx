@@ -9,39 +9,41 @@ export default function Homepage() {
   const subscribeRef = useRef(null);
 
   const handleSubscribeClick = () => {
-    if (subscribeRef.current) {
-      const offsetTop =
-        subscribeRef.current.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: offsetTop - 175,
-        behavior: "smooth",
-      });
-    }
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    subscribeRef.current?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
-  // O pt-32 compensa a navbar, que é fixed e mede ~113px.
+  // A navbar é fixa e mede 64px: o pt do topo e o scroll-mt do configurador
+  // deixam-lhe espaço.
   return (
-    <div className="pt-32">
+    <div>
       <Navbar onSubscribeClick={handleSubscribeClick} />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="my-16 space-y-3">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl">
+      <main>
+        <section className="mx-auto max-w-3xl px-6 pt-32 pb-20 text-center sm:pt-40 sm:pb-24">
+          <h1 className="text-5xl font-semibold tracking-[-0.02em] text-balance sm:text-7xl">
             Welcome to PureF1!
           </h1>
-          <div className="bg-accent h-2 w-2/3 rounded-r-full"></div>
-        </div>
+          <div className="bg-accent mx-auto mt-6 h-1 w-12 rounded-full"></div>
+          <WelcomeText />
+        </section>
 
-        <WelcomeText />
+        <section className="bg-mist py-16 sm:py-24">
+          <div ref={subscribeRef} className="page-width scroll-mt-24">
+            <Subscribe />
+          </div>
+        </section>
 
-        {/* Ao contrário dos textos, estas duas colunas não devem esticar com a
-            largura da página: o limite mantém as proporções que tinham antes. */}
-        <div ref={subscribeRef} className="my-16 max-w-[1080px]">
-          <Subscribe />
-        </div>
+        <section className="mx-auto max-w-2xl px-6 py-20 sm:py-24">
+          <FinalText />
+        </section>
+      </main>
 
-        <FinalText />
-      </div>
       <Footer />
     </div>
   );

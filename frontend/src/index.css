@@ -1,24 +1,43 @@
 @import "tailwindcss";
-@import "@fontsource/montserrat/400.css";
-@import "@fontsource/montserrat/700.css";
 
 @theme {
-  --color-bg: #ffffff;
-  --color-surface: #e4e4e4;
-  --color-text: #0b0b0b;
-  --color-muted: #666666;
-  --color-light-gray: #9e9e9e;
+  /* A letra do sistema: SF Pro no Mac e no iPhone. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Escuro, como as páginas Pro da Apple. */
+  --color-bg: #000000;
+  --color-mist: #111113;
+  --color-panel: #1d1d1f;
+  --color-field: #2c2c2e;
+  --color-ink: #f5f5f7;
+  --color-muted: #86868b;
+  --color-hairline: #424245;
   --color-accent: #e10600;
   --color-accent-dark: #b00500;
-  --color-focus: #b00500;
-  --radius-surface: 20px;
+  /* O vermelho da F1 em texto: mais claro, para se ler sobre o escuro. */
+  --color-accent-soft: #ff6961;
+}
+
+/* Largura das páginas, a mesma do Savestated. */
+@utility page-width {
+  margin-inline: auto;
+  width: min(var(--container-6xl), 100% - 32px);
+
+  @variant lg {
+    width: min(var(--container-6xl), 100% - 160px);
+  }
 }
 
 @layer base {
   :root {
-    --font-sans: "Montserrat", sans-serif;
     background-color: var(--color-bg);
-    color: var(--color-text);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   button:not(:disabled),
@@ -27,7 +46,64 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 0;
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Interruptor ao estilo do iOS, feito a partir de um checkbox verdadeiro. */
+  .switch {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 51px;
+    height: 31px;
+    border-radius: 9999px;
+    background-color: #39393d;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    box-shadow:
+      0 3px 8px rgb(0 0 0 / 0.15),
+      0 1px 1px rgb(0 0 0 / 0.16);
+    transition: transform 0.2s ease;
+  }
+
+  .switch:checked {
+    background-color: var(--color-accent);
+  }
+
+  .switch:checked::before {
+    transform: translateX(20px);
+  }
+
+  .switch:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* Ligado e bloqueado (as corridas): vermelho suave com a bola branca, em
+     vez de esbater tudo, que no escuro deixava a bola cinzenta. */
+  .switch:checked:disabled {
+    opacity: 1;
+    background-color: rgb(225 6 0 / 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch,
+    .switch::before {
+      transition: none;
+    }
   }
 }

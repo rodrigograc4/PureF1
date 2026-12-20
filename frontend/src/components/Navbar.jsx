@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import schedule from "../../../schedule.json";
 
 const fmtDay = (date) => date.toLocaleDateString("en-GB", { day: "2-digit" });
@@ -38,12 +39,6 @@ function getNextRace() {
   };
 }
 
-// Altura partilhada pelo wordmark e pelos botões, para ficarem exatamente
-// iguais. Está aqui em cima para não haver hipótese de divergirem.
-const CONTROL_HEIGHT = "h-8 sm:h-9";
-
-const buttonClass = `${CONTROL_HEIGHT} items-center rounded-full px-3 text-xs font-bold whitespace-nowrap transition-colors duration-200 sm:px-4 sm:text-sm`;
-
 export default function Navbar({ onSubscribeClick }) {
   // Calculado no cliente e não durante o render inicial, para que uma página
   // servida da cache não fique com a corrida errada.
@@ -53,70 +48,51 @@ export default function Navbar({ onSubscribeClick }) {
     setNextRace(getNextRace());
   }, []);
 
+  // Como a da app web do Savestated: barra de 64px a toda a largura, em vidro
+  // escuro, com o conteúdo alinhado à largura da página.
   return (
-    <nav className="fixed top-0 z-50 w-full">
-      {/* Parte fixa */}
-      <div className="bg-text">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          {/* Icone - Lado esquerdo */}
-          <div className="flex min-w-0 items-center">
-            {/* Mesma altura dos botões; o py dá ar ao desenho, que vem
-                encostado às margens do PNG. */}
-            <img
-              src="/wordmark.png"
-              alt="PureF1"
-              className={`${CONTROL_HEIGHT} w-auto shrink-0 object-contain py-1 sm:py-1.5`}
-            />
-          </div>
+    <header className="fixed inset-x-0 top-0 z-50 bg-[rgb(28_28_30/0.72)] backdrop-blur-[20px] backdrop-saturate-[1.6]">
+      {/* No telemóvel é flex (o centro encolhe); a partir de sm é uma grelha
+          de três colunas, para a próxima corrida ficar mesmo ao centro. */}
+      <nav className="page-width flex h-16 items-center justify-between gap-3 text-[17px] font-medium sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+        <img
+          src="/wordmark.png"
+          alt="PureF1"
+          className="h-3.5 w-auto shrink-0 justify-self-start min-[400px]:h-4 sm:h-[18px]"
+        />
 
-          {/* Botoes - Lado direito */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-            {/* Faz exatamente o mesmo que o Subscribe; em ecrãs estreitos
-                não cabem os dois e não se perde nada em esconder este. */}
-            <button
-              className={`${buttonClass} hidden bg-white/15 text-white hover:bg-white/25 sm:inline-flex`}
-              onClick={onSubscribeClick}
-            >
-              Add Manually
-            </button>
-            <button
-              className={`${buttonClass} bg-accent hover:bg-accent-dark inline-flex text-white`}
-              onClick={onSubscribeClick}
-            >
-              Subscribe
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Barra com próxima corrida */}
-      <div className="border-light-gray bg-surface border-b">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          {/* Texto - Lado esquerdo */}
-          <p className="hidden md:block">
-            A minimal F1 calendar, built your way
-          </p>
-
-          {/* Próxima corrida - Lado direito */}
+        {/* Numa linha só, com altura fixa: se o país e a data não couberem
+              (telemóveis estreitos, países longos), a data passa para uma
+              segunda linha que fica escondida, em vez de cortar o país. */}
+        <div className="flex h-5 min-w-0 flex-wrap content-start items-center justify-center gap-x-2 overflow-hidden text-[13px] leading-5 sm:gap-x-3 sm:text-[15px]">
           {nextRace ? (
-            <div className="flex min-w-0 items-center gap-2 text-sm sm:gap-4 sm:text-base">
-              {/* "Next Race" cede primeiro: o país e as datas é que importam. */}
-              <p className="hidden whitespace-nowrap sm:block">🏁 Next Race</p>
-              <p className="truncate font-bold">{nextRace.location}</p>
-              <p className="bg-bg shrink-0 rounded-lg px-2 py-1 text-sm font-bold whitespace-nowrap shadow-sm">
+            <>
+              <span className="text-ink/70 hidden whitespace-nowrap lg:inline">
+                🏁 Next Race
+              </span>
+              <span className="truncate font-semibold">
+                {nextRace.location}
+              </span>
+              <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[12px] leading-4 whitespace-nowrap tabular-nums sm:px-2.5 sm:text-[13px]">
                 {nextRace.dates}
-              </p>
-            </div>
+              </span>
+            </>
           ) : (
             // Fora de época, ou o schedule.json ainda não tem o ano novo.
-            <div className="flex min-w-0 items-center">
-              <p className="text-muted truncate text-sm sm:text-base">
-                🏁 Season complete - see you next year
-              </p>
-            </div>
+            <span className="text-ink/70 truncate">
+              🏁 Season complete
+              <span className="hidden sm:inline"> - see you next year</span>
+            </span>
           )}
         </div>
-      </div>
-    </nav>
+
+        <button
+          className="text-muted hover:text-ink shrink-0 justify-self-end text-[15px] font-normal whitespace-nowrap transition-colors"
+          onClick={onSubscribeClick}
+        >
+          Subscribe
+        </button>
+      </nav>
+    </header>
   );
 }
