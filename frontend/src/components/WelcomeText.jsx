@@ -1,17 +1,18 @@
 export default function WelcomeText() {
   return (
-    <div className="mx-auto max-w-[1080px]">
+    <div>
       <p className="mb-4">
-        We’re excited to bring you the most flexible Formula 1 calendar
-        experience ever. With My F1 Calendar,{" "}
-        <strong>you decide exactly what shows up in your calendar</strong> —
-        whether you want only race days, races + qualifying sessions, or the
-        full weekend including practice sessions.
+        The official calendar buries every session under sponsor names. PureF1
+        strips them out and gives you{" "}
+        <strong>only the sessions you actually want</strong>. Race days alone,
+        races plus qualifying, or the full weekend with practice included.
       </p>
 
       <p className="mb-4">
-        You can also choose to <strong>add emojis</strong> to event titles for
-        extra flair, or keep them clean and minimal — it’s entirely up to you.
+        You can <strong>add emojis</strong> to event titles for extra flair or
+        keep them clean and minimal, and <strong>set your own reminder</strong>{" "}
+        so your calendar nudges you however many minutes before lights out you
+        prefer.
       </p>
     </div>
   );

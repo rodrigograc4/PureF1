@@ -19,19 +19,24 @@ export default function Homepage() {
     }
   };
 
+  // O pt-32 compensa a navbar, que é fixed e mede ~113px.
   return (
-    <div className="pt-30">
+    <div className="pt-32">
       <Navbar onSubscribeClick={handleSubscribeClick} />
 
-      <div className="px-6 md:px-10 lg:px-14">
-        <div className="mx-auto my-16 max-w-[1080px] space-y-3">
-          <p className="text-6xl">Welcome to My F1 Calendar!</p>
-          <div className="bg-red h-2 w-2/3 rounded-r-full"></div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="my-16 space-y-3">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl">
+            Welcome to PureF1!
+          </h1>
+          <div className="bg-accent h-2 w-2/3 rounded-r-full"></div>
         </div>
 
         <WelcomeText />
 
-        <div ref={subscribeRef} className="mx-auto my-16 max-w-[1080px]">
+        {/* Ao contrário dos textos, estas duas colunas não devem esticar com a
+            largura da página: o limite mantém as proporções que tinham antes. */}
+        <div ref={subscribeRef} className="my-16 max-w-[1080px]">
           <Subscribe />
         </div>
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/calendar.ics", "destination": "/api/calendar" },
+    { "source": "/calendar/:opts", "destination": "/api/calendar?opts=:opts" }
+  ]
+}

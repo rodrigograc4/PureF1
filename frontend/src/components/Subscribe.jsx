@@ -1,49 +1,55 @@
-import { useState, useEffect } from "react";
-import { combinations } from "./CalendarCombinations";
+import { useState } from "react";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
+
+const DEFAULT_ALARM = 15;
+const MAX_ALARM = 1440; // um dia; acima disso a função corta na mesma
+
+// GP de Portugal de 2027, em hora local. Rever quando mudar a época.
+const EXAMPLES = {
+  practice: { emoji: "🏎️", session: "Practice 1", time: "13:30 - 14:30" },
+  quali: { emoji: "⏱️", session: "Qualifying", time: "16:00 - 17:00" },
+  race: { emoji: "🏁", session: "Race", time: "15:00 - 17:00" },
+};
 
 export default function Subscribe() {
   const [emoji, setEmoji] = useState(false);
   const [practice, setPractice] = useState(false);
   const [quali, setQuali] = useState(false);
-  const [selectedFile, setSelectedFile] = useState("");
+  const [alarm, setAlarm] = useState(false);
+  const [alarmMinutes, setAlarmMinutes] = useState(String(DEFAULT_ALARM));
 
   const [copied, setCopied] = useState(false);
 
-  const getPreviewTitle = () => {
-    if (practice) {
-      return `${emoji ? "🏎️ " : ""}F1 Dutch GP: Practice 1`;
-    }
-    if (quali) {
-      return `${emoji ? "⏱️ " : ""}F1 Dutch GP: Qualifying`;
-    }
-    return `${emoji ? "🏁 " : ""}F1 Dutch GP: Race`;
+  const example = practice
+    ? EXAMPLES.practice
+    : quali
+      ? EXAMPLES.quali
+      : EXAMPLES.race;
+
+  // O campo pode estar vazio enquanto se escreve; aí vale o valor por omissão.
+  const minutes = Math.min(
+    Math.max(parseInt(alarmMinutes, 10) || DEFAULT_ALARM, 1),
+    MAX_ALARM,
+  );
+
+  // As corridas entram sempre, por isso o caminho só nomeia o que se
+  // acrescenta: calendar/practice-quali-emoji-15min.ics
+  const buildPath = () => {
+    const parts = [];
+    if (practice) parts.push("practice");
+    if (quali) parts.push("quali");
+    if (emoji) parts.push("emoji");
+    if (alarm) parts.push(`${minutes}min`);
+    return parts.length ? `calendar/${parts.join("-")}.ics` : "calendar.ics";
   };
 
-  const getSelectedFile = (emojiActive, practiceActive, qualiActive) => {
-    const match = combinations.find(
-      (combo) =>
-        combo.emoji === emojiActive &&
-        combo.practice === practiceActive &&
-        combo.quali === qualiActive,
-    );
-
-    return match ? match.file : "myf1calendar-races.ics";
-  };
-
-  useEffect(() => {
-    const file = getSelectedFile(emoji, practice, quali);
-    setSelectedFile(file);
-  }, [emoji, practice, quali]);
-
-  const handleEmojiChange = (checked) => {
-    setEmoji(checked);
-  };
-
-  const handlePracticeChange = (checked) => {
-    setPractice(checked);
-  };
+  const path = buildPath();
+  const host =
+    typeof window === "undefined"
+      ? "puref1.rodrigograc4.com"
+      : window.location.host;
+  const webcalUrl = `webcal://${host}/${path}`;
 
   const handleQualiChange = (checked) => {
     setQuali(checked);
@@ -54,21 +60,14 @@ export default function Subscribe() {
   };
 
   const handleSubscribe = () => {
-    if (selectedFile) {
-      const webcalUrl = `webcal://myf1calendar.vercel.app/${selectedFile}`;
-      window.location.href = webcalUrl;
-    }
+    window.location.href = webcalUrl;
   };
 
   const handleCopy = () => {
-    if (selectedFile) {
-      navigator.clipboard.writeText(
-        `webcal://myf1calendar.vercel.app/${selectedFile}`,
-      );
-      setCopied(true);
-      // Volta para o ícone de copiar após 3 segundos
-      setTimeout(() => setCopied(false), 3000);
-    }
+    navigator.clipboard.writeText(webcalUrl);
+    setCopied(true);
+    // Volta para o ícone de copiar após 3 segundos
+    setTimeout(() => setCopied(false), 3000);
   };
 
   return (
@@ -81,8 +80,8 @@ export default function Subscribe() {
               type="checkbox"
               id="emoji"
               checked={emoji}
-              onChange={(e) => handleEmojiChange(e.target.checked)}
-              className="border-light-gray text-red accent-red h-5 w-5 rounded"
+              onChange={(e) => setEmoji(e.target.checked)}
+              className="border-light-gray text-accent accent-accent h-5 w-5 rounded"
             />
             <label htmlFor="emoji" className="">
               Emoji ⚡
@@ -94,13 +93,13 @@ export default function Subscribe() {
               type="checkbox"
               id="practice"
               checked={practice}
-              onChange={(e) => handlePracticeChange(e.target.checked)}
+              onChange={(e) => setPractice(e.target.checked)}
               disabled={!quali}
-              className="border-light-gray text-red accent-red h-5 w-5 rounded disabled:cursor-not-allowed disabled:opacity-50"
+              className="border-light-gray text-accent accent-accent h-5 w-5 rounded disabled:cursor-not-allowed disabled:opacity-50"
             />
             <label
               htmlFor="practice"
-              className={` ${!quali ? "text-light-gray" : "text-black"}`}
+              className={` ${!quali ? "text-light-gray" : "text-text"}`}
             >
               Practice Sessions 🏎️
             </label>
@@ -112,7 +111,7 @@ export default function Subscribe() {
               id="quali"
               checked={quali}
               onChange={(e) => handleQualiChange(e.target.checked)}
-              className="border-light-gray text-red accent-red h-5 w-5 rounded"
+              className="border-light-gray text-accent accent-accent h-5 w-5 rounded"
             />
             <label htmlFor="quali" className="">
               Qualifying ⏱️
@@ -124,21 +123,52 @@ export default function Subscribe() {
               type="checkbox"
               checked={true}
               disabled
-              className="border-light-gray accent-red h-5 w-5 cursor-not-allowed rounded"
+              className="border-light-gray accent-accent h-5 w-5 cursor-not-allowed rounded"
             />
-            <label className="text-black">Races 🏁</label>
+            <label className="text-text">Races 🏁</label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <input
+              type="checkbox"
+              id="alarm"
+              checked={alarm}
+              onChange={(e) => setAlarm(e.target.checked)}
+              className="border-light-gray text-accent accent-accent h-5 w-5 rounded"
+            />
+            <label htmlFor="alarm">Reminder 🔔</label>
+            <input
+              type="number"
+              min="1"
+              max={MAX_ALARM}
+              value={alarmMinutes}
+              disabled={!alarm}
+              onChange={(e) => setAlarmMinutes(e.target.value)}
+              onBlur={() => setAlarmMinutes(String(minutes))}
+              aria-label="Minutes before each session"
+              className="border-light-gray w-20 rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-50"
+            />
+            <span className={alarm ? "text-text" : "text-light-gray"}>
+              minutes before
+            </span>
           </div>
         </div>
 
-        <div className="border-t pt-4">
+        <div className="border-light-gray border-t pt-4">
           <div className="mb-4">
-            <h3 className="mb-2 text-gray-700">Selected File:</h3>
-            <div className="bg-off-white relative flex items-center justify-between rounded-lg p-3">
-              <code className="truncate pr-10">{selectedFile}</code>
+            <h3 className="text-muted mb-2">Your calendar link:</h3>
+            <div className="bg-surface relative flex items-center justify-between rounded-lg p-3">
+              {/* Mostra o URL inteiro, que é exatamente o que o botão copia.
+                  O min-w-0 é o que permite ao truncate funcionar dentro de um
+                  flex: sem ele o item nunca encolhe abaixo do seu conteúdo. */}
+              <code className="min-w-0 flex-1 truncate pr-2" title={webcalUrl}>
+                {webcalUrl}
+              </code>
 
               <button
                 onClick={handleCopy}
-                className="group relative ml-2 rounded p-1 transition-colors hover:bg-gray-200"
+                aria-label="Copy calendar link"
+                className="group hover:bg-light-gray/40 relative ml-2 shrink-0 rounded p-1 transition-colors"
               >
                 {copied ? (
                   <CheckIcon
@@ -148,13 +178,15 @@ export default function Subscribe() {
                 ) : (
                   <ContentCopyIcon
                     fontSize="small"
-                    className="text-gray-600 transition-transform duration-300"
+                    className="text-muted transition-transform duration-300"
                   />
                 )}
 
-                {/* Tooltip */}
+                {/* Tooltip. Só a partir de md: não cabe em ecrãs estreitos e,
+                    mesmo invisível, alargava a página; e hover não existe em
+                    ecrãs táteis. */}
                 {!copied && (
-                  <span className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded bg-black px-2 py-1 text-sm whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">
+                  <span className="bg-text pointer-events-none absolute right-0 bottom-full mb-2 hidden rounded px-2 py-1 text-sm whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 md:block">
                     Copy the URL to add it manually to your calendar
                   </span>
                 )}
@@ -164,7 +196,7 @@ export default function Subscribe() {
 
           <button
             onClick={handleSubscribe}
-            className="bg-red hover:bg-dark-red w-full rounded-lg px-4 py-2 font-bold text-white transition-colors duration-200"
+            className="bg-accent hover:bg-accent-dark w-full rounded-lg px-4 py-2 font-bold text-white transition-colors duration-200"
           >
             Subscribe to Calendar
           </button>
@@ -172,26 +204,29 @@ export default function Subscribe() {
       </div>
 
       {/* Calendar Preview */}
-      <div className="flex w-[360px] flex-col justify-between gap-4">
+      <div className="flex w-full max-w-[360px] flex-col justify-between gap-4">
         <div>
-          <p className="mb-2 font-bold">My F1 Calendar</p>
-          <div className="bg-red flex flex-col rounded-lg text-white">
+          <p className="mb-2 font-bold">PureF1</p>
+          <div className="bg-accent flex flex-col rounded-lg text-white">
             <div className="p-3">
-              <p className="font-bold">{getPreviewTitle()}</p>
-              <p>Netherlands</p>
-              <p>14:00 - 16:00</p>
+              <p className="font-bold">
+                {emoji && `${example.emoji} `}F1 Portuguese GP -{" "}
+                {example.session}
+              </p>
+              <p>Portugal</p>
+              <p>{example.time}</p>
             </div>
           </div>
         </div>
         <div>
           <p className="mb-2 font-bold">Original Calendar</p>
-          <div className="bg-red flex flex-col rounded-lg text-white">
+          <div className="bg-accent flex flex-col rounded-lg text-white">
             <div className="p-3">
               <p className="font-bold">
-                🏁 FORMULA 1 HEINEKEN DUTCH GRAND PRIX 2025 - Race
+                🏁 FORMULA 1 MSC CRUISES GRANDE PRÉMIO DE PORTUGAL 2027 - Race
               </p>
-              <p>Netherlands</p>
-              <p>14:00 - 16:00</p>
+              <p>Portugal</p>
+              <p>{EXAMPLES.race.time}</p>
             </div>
           </div>
         </div>

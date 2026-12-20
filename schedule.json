@@ -1,0 +1,874 @@
+{
+  "season": 2027,
+  "created": "2026-12-20T20:00:35Z",
+  "sessions": [
+    {
+      "summary": "F1 Pre-Season Testing - Day 1",
+      "category": "practice",
+      "start": "2027-02-24T04:00:00Z",
+      "end": "2027-02-24T12:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Pre-Season Testing - Day 2",
+      "category": "practice",
+      "start": "2027-02-25T04:00:00Z",
+      "end": "2027-02-25T12:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Pre-Season Testing - Day 3",
+      "category": "practice",
+      "start": "2027-02-26T04:00:00Z",
+      "end": "2027-02-26T12:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Pre-Season Testing - Day 4",
+      "category": "practice",
+      "start": "2027-02-27T04:00:00Z",
+      "end": "2027-02-27T12:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Bahrain GP - Practice 1",
+      "category": "practice",
+      "start": "2027-03-12T11:30:00Z",
+      "end": "2027-03-12T12:30:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Bahrain GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-03-12T15:30:00Z",
+      "end": "2027-03-12T16:14:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Bahrain GP - Sprint Race",
+      "category": "race",
+      "start": "2027-03-13T12:00:00Z",
+      "end": "2027-03-13T13:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Bahrain GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-03-13T16:00:00Z",
+      "end": "2027-03-13T17:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Bahrain GP - Race",
+      "category": "race",
+      "start": "2027-03-14T15:00:00Z",
+      "end": "2027-03-14T17:00:00Z",
+      "location": "Bahrain"
+    },
+    {
+      "summary": "F1 Saudi Arabian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-03-19T13:30:00Z",
+      "end": "2027-03-19T14:30:00Z",
+      "location": "Saudi Arabia"
+    },
+    {
+      "summary": "F1 Saudi Arabian GP - Practice 2",
+      "category": "practice",
+      "start": "2027-03-19T17:00:00Z",
+      "end": "2027-03-19T18:00:00Z",
+      "location": "Saudi Arabia"
+    },
+    {
+      "summary": "F1 Saudi Arabian GP - Practice 3",
+      "category": "practice",
+      "start": "2027-03-20T13:30:00Z",
+      "end": "2027-03-20T14:30:00Z",
+      "location": "Saudi Arabia"
+    },
+    {
+      "summary": "F1 Saudi Arabian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-03-20T17:00:00Z",
+      "end": "2027-03-20T18:00:00Z",
+      "location": "Saudi Arabia"
+    },
+    {
+      "summary": "F1 Saudi Arabian GP - Race",
+      "category": "race",
+      "start": "2027-03-21T18:00:00Z",
+      "end": "2027-03-21T20:00:00Z",
+      "location": "Saudi Arabia"
+    },
+    {
+      "summary": "F1 Australian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-04-02T01:30:00Z",
+      "end": "2027-04-02T02:30:00Z",
+      "location": "Australia"
+    },
+    {
+      "summary": "F1 Australian GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-04-02T05:30:00Z",
+      "end": "2027-04-02T06:14:00Z",
+      "location": "Australia"
+    },
+    {
+      "summary": "F1 Australian GP - Sprint Race",
+      "category": "race",
+      "start": "2027-04-03T01:00:00Z",
+      "end": "2027-04-03T02:00:00Z",
+      "location": "Australia"
+    },
+    {
+      "summary": "F1 Australian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-04-03T05:00:00Z",
+      "end": "2027-04-03T06:00:00Z",
+      "location": "Australia"
+    },
+    {
+      "summary": "F1 Australian GP - Race",
+      "category": "race",
+      "start": "2027-04-04T05:00:00Z",
+      "end": "2027-04-04T07:00:00Z",
+      "location": "Australia"
+    },
+    {
+      "summary": "F1 Japanese GP - Practice 1",
+      "category": "practice",
+      "start": "2027-04-09T02:30:00Z",
+      "end": "2027-04-09T03:30:00Z",
+      "location": "Japan"
+    },
+    {
+      "summary": "F1 Japanese GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-04-09T06:30:00Z",
+      "end": "2027-04-09T07:14:00Z",
+      "location": "Japan"
+    },
+    {
+      "summary": "F1 Japanese GP - Sprint Race",
+      "category": "race",
+      "start": "2027-04-10T02:00:00Z",
+      "end": "2027-04-10T03:00:00Z",
+      "location": "Japan"
+    },
+    {
+      "summary": "F1 Japanese GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-04-10T06:00:00Z",
+      "end": "2027-04-10T07:00:00Z",
+      "location": "Japan"
+    },
+    {
+      "summary": "F1 Japanese GP - Race",
+      "category": "race",
+      "start": "2027-04-11T06:00:00Z",
+      "end": "2027-04-11T08:00:00Z",
+      "location": "Japan"
+    },
+    {
+      "summary": "F1 Chinese GP - Practice 1",
+      "category": "practice",
+      "start": "2027-04-16T05:30:00Z",
+      "end": "2027-04-16T06:30:00Z",
+      "location": "China"
+    },
+    {
+      "summary": "F1 Chinese GP - Practice 2",
+      "category": "practice",
+      "start": "2027-04-16T09:00:00Z",
+      "end": "2027-04-16T10:00:00Z",
+      "location": "China"
+    },
+    {
+      "summary": "F1 Chinese GP - Practice 3",
+      "category": "practice",
+      "start": "2027-04-17T04:30:00Z",
+      "end": "2027-04-17T05:30:00Z",
+      "location": "China"
+    },
+    {
+      "summary": "F1 Chinese GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-04-17T08:00:00Z",
+      "end": "2027-04-17T09:00:00Z",
+      "location": "China"
+    },
+    {
+      "summary": "F1 Chinese GP - Race",
+      "category": "race",
+      "start": "2027-04-18T07:00:00Z",
+      "end": "2027-04-18T09:00:00Z",
+      "location": "China"
+    },
+    {
+      "summary": "F1 Miami GP - Practice 1",
+      "category": "practice",
+      "start": "2027-04-30T17:30:00Z",
+      "end": "2027-04-30T18:30:00Z",
+      "location": "Miami"
+    },
+    {
+      "summary": "F1 Miami GP - Practice 2",
+      "category": "practice",
+      "start": "2027-04-30T21:00:00Z",
+      "end": "2027-04-30T22:00:00Z",
+      "location": "Miami"
+    },
+    {
+      "summary": "F1 Miami GP - Practice 3",
+      "category": "practice",
+      "start": "2027-05-01T16:30:00Z",
+      "end": "2027-05-01T17:30:00Z",
+      "location": "Miami"
+    },
+    {
+      "summary": "F1 Miami GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-05-01T20:00:00Z",
+      "end": "2027-05-01T21:00:00Z",
+      "location": "Miami"
+    },
+    {
+      "summary": "F1 Miami GP - Race",
+      "category": "race",
+      "start": "2027-05-02T20:00:00Z",
+      "end": "2027-05-02T22:00:00Z",
+      "location": "Miami"
+    },
+    {
+      "summary": "F1 Canadian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-05-21T16:30:00Z",
+      "end": "2027-05-21T17:30:00Z",
+      "location": "Canada"
+    },
+    {
+      "summary": "F1 Canadian GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-05-21T20:30:00Z",
+      "end": "2027-05-21T21:14:00Z",
+      "location": "Canada"
+    },
+    {
+      "summary": "F1 Canadian GP - Sprint Race",
+      "category": "race",
+      "start": "2027-05-22T16:00:00Z",
+      "end": "2027-05-22T17:00:00Z",
+      "location": "Canada"
+    },
+    {
+      "summary": "F1 Canadian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-05-22T20:00:00Z",
+      "end": "2027-05-22T21:00:00Z",
+      "location": "Canada"
+    },
+    {
+      "summary": "F1 Canadian GP - Race",
+      "category": "race",
+      "start": "2027-05-23T19:00:00Z",
+      "end": "2027-05-23T21:00:00Z",
+      "location": "Canada"
+    },
+    {
+      "summary": "F1 Monaco GP - Practice 1",
+      "category": "practice",
+      "start": "2027-06-04T10:30:00Z",
+      "end": "2027-06-04T11:30:00Z",
+      "location": "Monaco"
+    },
+    {
+      "summary": "F1 Monaco GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-06-04T14:30:00Z",
+      "end": "2027-06-04T15:14:00Z",
+      "location": "Monaco"
+    },
+    {
+      "summary": "F1 Monaco GP - Sprint Race",
+      "category": "race",
+      "start": "2027-06-05T10:00:00Z",
+      "end": "2027-06-05T11:00:00Z",
+      "location": "Monaco"
+    },
+    {
+      "summary": "F1 Monaco GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-06-05T14:00:00Z",
+      "end": "2027-06-05T15:00:00Z",
+      "location": "Monaco"
+    },
+    {
+      "summary": "F1 Monaco GP - Race",
+      "category": "race",
+      "start": "2027-06-06T13:00:00Z",
+      "end": "2027-06-06T15:00:00Z",
+      "location": "Monaco"
+    },
+    {
+      "summary": "F1 Portuguese GP - Practice 1",
+      "category": "practice",
+      "start": "2027-06-18T12:30:00Z",
+      "end": "2027-06-18T13:30:00Z",
+      "location": "Portugal"
+    },
+    {
+      "summary": "F1 Portuguese GP - Practice 2",
+      "category": "practice",
+      "start": "2027-06-18T16:00:00Z",
+      "end": "2027-06-18T17:00:00Z",
+      "location": "Portugal"
+    },
+    {
+      "summary": "F1 Portuguese GP - Practice 3",
+      "category": "practice",
+      "start": "2027-06-19T11:30:00Z",
+      "end": "2027-06-19T12:30:00Z",
+      "location": "Portugal"
+    },
+    {
+      "summary": "F1 Portuguese GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-06-19T15:00:00Z",
+      "end": "2027-06-19T16:00:00Z",
+      "location": "Portugal"
+    },
+    {
+      "summary": "F1 Portuguese GP - Race",
+      "category": "race",
+      "start": "2027-06-20T14:00:00Z",
+      "end": "2027-06-20T16:00:00Z",
+      "location": "Portugal"
+    },
+    {
+      "summary": "F1 British GP - Practice 1",
+      "category": "practice",
+      "start": "2027-07-02T11:30:00Z",
+      "end": "2027-07-02T12:30:00Z",
+      "location": "Great Britain"
+    },
+    {
+      "summary": "F1 British GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-07-02T15:30:00Z",
+      "end": "2027-07-02T16:14:00Z",
+      "location": "Great Britain"
+    },
+    {
+      "summary": "F1 British GP - Sprint Race",
+      "category": "race",
+      "start": "2027-07-03T11:00:00Z",
+      "end": "2027-07-03T12:00:00Z",
+      "location": "Great Britain"
+    },
+    {
+      "summary": "F1 British GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-07-03T15:00:00Z",
+      "end": "2027-07-03T16:00:00Z",
+      "location": "Great Britain"
+    },
+    {
+      "summary": "F1 British GP - Race",
+      "category": "race",
+      "start": "2027-07-04T14:00:00Z",
+      "end": "2027-07-04T16:00:00Z",
+      "location": "Great Britain"
+    },
+    {
+      "summary": "F1 Austrian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-07-09T11:30:00Z",
+      "end": "2027-07-09T12:30:00Z",
+      "location": "Austria"
+    },
+    {
+      "summary": "F1 Austrian GP - Practice 2",
+      "category": "practice",
+      "start": "2027-07-09T15:00:00Z",
+      "end": "2027-07-09T16:00:00Z",
+      "location": "Austria"
+    },
+    {
+      "summary": "F1 Austrian GP - Practice 3",
+      "category": "practice",
+      "start": "2027-07-10T10:30:00Z",
+      "end": "2027-07-10T11:30:00Z",
+      "location": "Austria"
+    },
+    {
+      "summary": "F1 Austrian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-07-10T14:00:00Z",
+      "end": "2027-07-10T15:00:00Z",
+      "location": "Austria"
+    },
+    {
+      "summary": "F1 Austrian GP - Race",
+      "category": "race",
+      "start": "2027-07-11T13:00:00Z",
+      "end": "2027-07-11T15:00:00Z",
+      "location": "Austria"
+    },
+    {
+      "summary": "F1 Belgian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-07-23T11:30:00Z",
+      "end": "2027-07-23T12:30:00Z",
+      "location": "Belgium"
+    },
+    {
+      "summary": "F1 Belgian GP - Practice 2",
+      "category": "practice",
+      "start": "2027-07-23T15:00:00Z",
+      "end": "2027-07-23T16:00:00Z",
+      "location": "Belgium"
+    },
+    {
+      "summary": "F1 Belgian GP - Practice 3",
+      "category": "practice",
+      "start": "2027-07-24T10:30:00Z",
+      "end": "2027-07-24T11:30:00Z",
+      "location": "Belgium"
+    },
+    {
+      "summary": "F1 Belgian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-07-24T14:00:00Z",
+      "end": "2027-07-24T15:00:00Z",
+      "location": "Belgium"
+    },
+    {
+      "summary": "F1 Belgian GP - Race",
+      "category": "race",
+      "start": "2027-07-25T13:00:00Z",
+      "end": "2027-07-25T15:00:00Z",
+      "location": "Belgium"
+    },
+    {
+      "summary": "F1 Hungarian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-07-30T11:30:00Z",
+      "end": "2027-07-30T12:30:00Z",
+      "location": "Hungary"
+    },
+    {
+      "summary": "F1 Hungarian GP - Practice 2",
+      "category": "practice",
+      "start": "2027-07-30T15:00:00Z",
+      "end": "2027-07-30T16:00:00Z",
+      "location": "Hungary"
+    },
+    {
+      "summary": "F1 Hungarian GP - Practice 3",
+      "category": "practice",
+      "start": "2027-07-31T10:30:00Z",
+      "end": "2027-07-31T11:30:00Z",
+      "location": "Hungary"
+    },
+    {
+      "summary": "F1 Hungarian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-07-31T14:00:00Z",
+      "end": "2027-07-31T15:00:00Z",
+      "location": "Hungary"
+    },
+    {
+      "summary": "F1 Hungarian GP - Race",
+      "category": "race",
+      "start": "2027-08-01T13:00:00Z",
+      "end": "2027-08-01T15:00:00Z",
+      "location": "Hungary"
+    },
+    {
+      "summary": "F1 Italian GP - Practice 1",
+      "category": "practice",
+      "start": "2027-09-03T10:30:00Z",
+      "end": "2027-09-03T11:30:00Z",
+      "location": "Italy"
+    },
+    {
+      "summary": "F1 Italian GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-09-03T14:30:00Z",
+      "end": "2027-09-03T15:14:00Z",
+      "location": "Italy"
+    },
+    {
+      "summary": "F1 Italian GP - Sprint Race",
+      "category": "race",
+      "start": "2027-09-04T10:00:00Z",
+      "end": "2027-09-04T11:00:00Z",
+      "location": "Italy"
+    },
+    {
+      "summary": "F1 Italian GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-09-04T14:00:00Z",
+      "end": "2027-09-04T15:00:00Z",
+      "location": "Italy"
+    },
+    {
+      "summary": "F1 Italian GP - Race",
+      "category": "race",
+      "start": "2027-09-05T13:00:00Z",
+      "end": "2027-09-05T15:00:00Z",
+      "location": "Italy"
+    },
+    {
+      "summary": "F1 Spanish GP - Practice 1",
+      "category": "practice",
+      "start": "2027-09-10T11:30:00Z",
+      "end": "2027-09-10T12:30:00Z",
+      "location": "Spain"
+    },
+    {
+      "summary": "F1 Spanish GP - Practice 2",
+      "category": "practice",
+      "start": "2027-09-10T15:00:00Z",
+      "end": "2027-09-10T16:00:00Z",
+      "location": "Spain"
+    },
+    {
+      "summary": "F1 Spanish GP - Practice 3",
+      "category": "practice",
+      "start": "2027-09-11T10:30:00Z",
+      "end": "2027-09-11T11:30:00Z",
+      "location": "Spain"
+    },
+    {
+      "summary": "F1 Spanish GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-09-11T14:00:00Z",
+      "end": "2027-09-11T15:00:00Z",
+      "location": "Spain"
+    },
+    {
+      "summary": "F1 Spanish GP - Race",
+      "category": "race",
+      "start": "2027-09-12T13:00:00Z",
+      "end": "2027-09-12T15:00:00Z",
+      "location": "Spain"
+    },
+    {
+      "summary": "F1 Azerbaijan GP - Practice 1",
+      "category": "practice",
+      "start": "2027-09-24T08:30:00Z",
+      "end": "2027-09-24T09:30:00Z",
+      "location": "Azerbaijan"
+    },
+    {
+      "summary": "F1 Azerbaijan GP - Practice 2",
+      "category": "practice",
+      "start": "2027-09-24T12:00:00Z",
+      "end": "2027-09-24T13:00:00Z",
+      "location": "Azerbaijan"
+    },
+    {
+      "summary": "F1 Azerbaijan GP - Practice 3",
+      "category": "practice",
+      "start": "2027-09-25T08:30:00Z",
+      "end": "2027-09-25T09:30:00Z",
+      "location": "Azerbaijan"
+    },
+    {
+      "summary": "F1 Azerbaijan GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-09-25T12:00:00Z",
+      "end": "2027-09-25T13:00:00Z",
+      "location": "Azerbaijan"
+    },
+    {
+      "summary": "F1 Azerbaijan GP - Race",
+      "category": "race",
+      "start": "2027-09-26T11:00:00Z",
+      "end": "2027-09-26T13:00:00Z",
+      "location": "Azerbaijan"
+    },
+    {
+      "summary": "F1 Turkish GP - Practice 1",
+      "category": "practice",
+      "start": "2027-10-01T10:30:00Z",
+      "end": "2027-10-01T11:30:00Z",
+      "location": "Türkiye"
+    },
+    {
+      "summary": "F1 Turkish GP - Practice 2",
+      "category": "practice",
+      "start": "2027-10-01T14:00:00Z",
+      "end": "2027-10-01T15:00:00Z",
+      "location": "Türkiye"
+    },
+    {
+      "summary": "F1 Turkish GP - Practice 3",
+      "category": "practice",
+      "start": "2027-10-02T09:30:00Z",
+      "end": "2027-10-02T10:30:00Z",
+      "location": "Türkiye"
+    },
+    {
+      "summary": "F1 Turkish GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-10-02T13:00:00Z",
+      "end": "2027-10-02T14:00:00Z",
+      "location": "Türkiye"
+    },
+    {
+      "summary": "F1 Turkish GP - Race",
+      "category": "race",
+      "start": "2027-10-03T12:00:00Z",
+      "end": "2027-10-03T14:00:00Z",
+      "location": "Türkiye"
+    },
+    {
+      "summary": "F1 Singapore GP - Practice 1",
+      "category": "practice",
+      "start": "2027-10-08T09:30:00Z",
+      "end": "2027-10-08T10:30:00Z",
+      "location": "Singapore"
+    },
+    {
+      "summary": "F1 Singapore GP - Practice 2",
+      "category": "practice",
+      "start": "2027-10-08T13:00:00Z",
+      "end": "2027-10-08T14:00:00Z",
+      "location": "Singapore"
+    },
+    {
+      "summary": "F1 Singapore GP - Practice 3",
+      "category": "practice",
+      "start": "2027-10-09T09:30:00Z",
+      "end": "2027-10-09T10:30:00Z",
+      "location": "Singapore"
+    },
+    {
+      "summary": "F1 Singapore GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-10-09T13:00:00Z",
+      "end": "2027-10-09T14:00:00Z",
+      "location": "Singapore"
+    },
+    {
+      "summary": "F1 Singapore GP - Race",
+      "category": "race",
+      "start": "2027-10-10T12:00:00Z",
+      "end": "2027-10-10T14:00:00Z",
+      "location": "Singapore"
+    },
+    {
+      "summary": "F1 United States GP - Practice 1",
+      "category": "practice",
+      "start": "2027-10-22T17:30:00Z",
+      "end": "2027-10-22T18:30:00Z",
+      "location": "United States"
+    },
+    {
+      "summary": "F1 United States GP - Practice 2",
+      "category": "practice",
+      "start": "2027-10-22T21:00:00Z",
+      "end": "2027-10-22T22:00:00Z",
+      "location": "United States"
+    },
+    {
+      "summary": "F1 United States GP - Practice 3",
+      "category": "practice",
+      "start": "2027-10-23T17:30:00Z",
+      "end": "2027-10-23T18:30:00Z",
+      "location": "United States"
+    },
+    {
+      "summary": "F1 United States GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-10-23T21:00:00Z",
+      "end": "2027-10-23T22:00:00Z",
+      "location": "United States"
+    },
+    {
+      "summary": "F1 United States GP - Race",
+      "category": "race",
+      "start": "2027-10-24T20:00:00Z",
+      "end": "2027-10-24T22:00:00Z",
+      "location": "United States"
+    },
+    {
+      "summary": "F1 Mexican GP - Practice 1",
+      "category": "practice",
+      "start": "2027-10-29T17:30:00Z",
+      "end": "2027-10-29T18:30:00Z",
+      "location": "Mexico"
+    },
+    {
+      "summary": "F1 Mexican GP - Practice 2",
+      "category": "practice",
+      "start": "2027-10-29T21:00:00Z",
+      "end": "2027-10-29T22:00:00Z",
+      "location": "Mexico"
+    },
+    {
+      "summary": "F1 Mexican GP - Practice 3",
+      "category": "practice",
+      "start": "2027-10-30T17:30:00Z",
+      "end": "2027-10-30T18:30:00Z",
+      "location": "Mexico"
+    },
+    {
+      "summary": "F1 Mexican GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-10-30T21:00:00Z",
+      "end": "2027-10-30T22:00:00Z",
+      "location": "Mexico"
+    },
+    {
+      "summary": "F1 Mexican GP - Race",
+      "category": "race",
+      "start": "2027-10-31T20:00:00Z",
+      "end": "2027-10-31T22:00:00Z",
+      "location": "Mexico"
+    },
+    {
+      "summary": "F1 Sao Paulo GP - Practice 1",
+      "category": "practice",
+      "start": "2027-11-05T14:30:00Z",
+      "end": "2027-11-05T15:30:00Z",
+      "location": "Brazil"
+    },
+    {
+      "summary": "F1 Sao Paulo GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-11-05T18:30:00Z",
+      "end": "2027-11-05T19:14:00Z",
+      "location": "Brazil"
+    },
+    {
+      "summary": "F1 Sao Paulo GP - Sprint Race",
+      "category": "race",
+      "start": "2027-11-06T14:00:00Z",
+      "end": "2027-11-06T15:00:00Z",
+      "location": "Brazil"
+    },
+    {
+      "summary": "F1 Sao Paulo GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-11-06T18:00:00Z",
+      "end": "2027-11-06T19:00:00Z",
+      "location": "Brazil"
+    },
+    {
+      "summary": "F1 Sao Paulo GP - Race",
+      "category": "race",
+      "start": "2027-11-07T17:00:00Z",
+      "end": "2027-11-07T19:00:00Z",
+      "location": "Brazil"
+    },
+    {
+      "summary": "F1 Las Vegas GP - Practice 1",
+      "category": "practice",
+      "start": "2027-11-19T00:30:00Z",
+      "end": "2027-11-19T01:30:00Z",
+      "location": "Las Vegas"
+    },
+    {
+      "summary": "F1 Las Vegas GP - Practice 2",
+      "category": "practice",
+      "start": "2027-11-19T04:00:00Z",
+      "end": "2027-11-19T05:00:00Z",
+      "location": "Las Vegas"
+    },
+    {
+      "summary": "F1 Las Vegas GP - Practice 3",
+      "category": "practice",
+      "start": "2027-11-20T00:30:00Z",
+      "end": "2027-11-20T01:30:00Z",
+      "location": "Las Vegas"
+    },
+    {
+      "summary": "F1 Las Vegas GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-11-20T04:00:00Z",
+      "end": "2027-11-20T05:00:00Z",
+      "location": "Las Vegas"
+    },
+    {
+      "summary": "F1 Las Vegas GP - Race",
+      "category": "race",
+      "start": "2027-11-21T04:00:00Z",
+      "end": "2027-11-21T06:00:00Z",
+      "location": "Las Vegas"
+    },
+    {
+      "summary": "F1 Qatar GP - Practice 1",
+      "category": "practice",
+      "start": "2027-12-03T13:30:00Z",
+      "end": "2027-12-03T14:30:00Z",
+      "location": "Qatar"
+    },
+    {
+      "summary": "F1 Qatar GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-12-03T17:30:00Z",
+      "end": "2027-12-03T18:14:00Z",
+      "location": "Qatar"
+    },
+    {
+      "summary": "F1 Qatar GP - Sprint Race",
+      "category": "race",
+      "start": "2027-12-04T14:00:00Z",
+      "end": "2027-12-04T15:00:00Z",
+      "location": "Qatar"
+    },
+    {
+      "summary": "F1 Qatar GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-12-04T18:00:00Z",
+      "end": "2027-12-04T19:00:00Z",
+      "location": "Qatar"
+    },
+    {
+      "summary": "F1 Qatar GP - Race",
+      "category": "race",
+      "start": "2027-12-05T16:00:00Z",
+      "end": "2027-12-05T18:00:00Z",
+      "location": "Qatar"
+    },
+    {
+      "summary": "F1 Abu Dhabi GP - Practice 1",
+      "category": "practice",
+      "start": "2027-12-10T09:30:00Z",
+      "end": "2027-12-10T10:30:00Z",
+      "location": "Abu Dhabi"
+    },
+    {
+      "summary": "F1 Abu Dhabi GP - Sprint Qualifying",
+      "category": "qualifying",
+      "start": "2027-12-10T13:30:00Z",
+      "end": "2027-12-10T14:14:00Z",
+      "location": "Abu Dhabi"
+    },
+    {
+      "summary": "F1 Abu Dhabi GP - Sprint Race",
+      "category": "race",
+      "start": "2027-12-11T10:00:00Z",
+      "end": "2027-12-11T11:00:00Z",
+      "location": "Abu Dhabi"
+    },
+    {
+      "summary": "F1 Abu Dhabi GP - Qualifying",
+      "category": "qualifying",
+      "start": "2027-12-11T14:00:00Z",
+      "end": "2027-12-11T15:00:00Z",
+      "location": "Abu Dhabi"
+    },
+    {
+      "summary": "F1 Abu Dhabi GP - Race",
+      "category": "race",
+      "start": "2027-12-12T13:00:00Z",
+      "end": "2027-12-12T15:00:00Z",
+      "location": "Abu Dhabi"
+    }
+  ]
+}
