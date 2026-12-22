@@ -97,7 +97,7 @@ is the host's doing, not the app's, and is covered by their own privacy policy.
 
 ## Running it locally
 
-Requires Node 20.19 or later, which is what Vite 7 needs.
+Requires Node 26 or later, pinned in [.nvmrc](.nvmrc).
 
 ```bash
 git clone https://github.com/rodrigograc4/PureF1.git
@@ -126,7 +126,7 @@ function. No environment variables are needed.
 
 ## Tech stack
 
-React 19, Vite 7 and Tailwind CSS 4 for the site, Material Icons for the few
+React 19, Vite 8 and Tailwind CSS 4 for the site, Material Icons for the few
 icons it uses, and a single Vercel Function in plain JavaScript for the
 calendar. The function has no dependencies and makes no network requests:
 everything it needs is bundled with it.

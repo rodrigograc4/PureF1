@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import schedule from "../../../schedule.json";
 
@@ -40,13 +40,8 @@ function getNextRace() {
 }
 
 export default function Navbar({ onSubscribeClick }) {
-  // Calculado no cliente e não durante o render inicial, para que uma página
-  // servida da cache não fique com a corrida errada.
-  const [nextRace, setNextRace] = useState(null);
-
-  useEffect(() => {
-    setNextRace(getNextRace());
-  }, []);
+  // Calculado uma vez, no browser, ao abrir a página.
+  const [nextRace] = useState(getNextRace);
 
   // Como a da app web do Savestated: barra de 64px a toda a largura, em vidro
   // escuro, com o conteúdo alinhado à largura da página.
